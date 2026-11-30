@@ -1,0 +1,31 @@
+name: Build AutoBot
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Testy
+        run: python test_bot.py
+
+      - name: Budowanie exe
+        run: |
+          pip install pyinstaller
+          pyinstaller --onefile --windowed --name AutoBot app.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AutoBot-windows
+          path: dist/AutoBot.exe
